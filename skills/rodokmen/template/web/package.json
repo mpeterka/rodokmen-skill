@@ -16,7 +16,7 @@
     "deploy-caprover": "npm run data -- --nasazeni && npm run pack && caprover deploy -t ../rodokmen-web.tar.gz"
   },
   "dependencies": {
-    "astro": "^7.3.8",
+    "astro": "^7.4.13",
     "leaflet": "^1.9.4"
   },
   "devDependencies": {
