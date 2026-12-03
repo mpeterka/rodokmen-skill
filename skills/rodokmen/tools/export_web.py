@@ -388,10 +388,17 @@ def main():
     copied = 0
     zv = os.path.join(DATA, "zvyrazneni.json")
     hl_mtime = os.path.getmtime(zv) if os.path.exists(zv) else 0
+    # výřezy, na které odkazují texty příběhu a zajímavostí jako /img/<klíč>.jpg (třeba výstřižky z kroniky)
+    md_imgs = sorted(set(re.findall(r"/img/([\w.-]+)\.jpg", "".join(
+        open(os.path.join(gen_dir, f), encoding="utf-8").read() for f in ("pribeh.md", "zajimavosti.md")
+        if os.path.exists(os.path.join(gen_dir, f))))))
+    for key in md_imgs:
+        if not os.path.exists(os.path.join(VYREZY, key + ".jpg")):
+            print(f"POZOR: text odkazuje na /img/{key}.jpg, ale vyrezy/{key}.jpg chybí (tools/vyrez.py)")
     for sub, src_dir in (("img", VYREZY), ("zdroje", ZDROJE)):
         dst_dir = os.path.join(WEB, "public", sub)
         os.makedirs(dst_dir, exist_ok=True)
-        for key in list(recs) + [d["img"] for d in docs_cfg] + ([cfg["uvod"]["foto"]] if cfg.get("uvod", {}).get("foto") else []):
+        for key in list(recs) + [d["img"] for d in docs_cfg] + md_imgs + ([cfg["uvod"]["foto"]] if cfg.get("uvod", {}).get("foto") else []):
             src = os.path.join(src_dir, key + ".jpg")
             dst = os.path.join(dst_dir, key + ".jpg")
             if not os.path.exists(src):
