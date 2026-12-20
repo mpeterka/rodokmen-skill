@@ -51,7 +51,17 @@ zhruba po roce 1910 často online nebudou (kniha pokračuje za rok 1926, lhůta 
    Velké fary mají rejstříky i jako **samostatné svazky** (např. rejstřík oddaných přes 300 let) – hledej je nejdřív.
    **Když matrika chybí** (není online nebo se nedochovala), zkus rejstřík – bývá vedený zvlášť a přežil i tam, kde kniha
    ne. Zápis v rejstříku dokládá datum, místo a otce; zapiš ho jako `prob` (opis, ne originál) a matriku zkus později.
-4. **Bez indexu: listuj chronologicky** – ale nejdřív ověř, že kniha není řazená po vsích (níže). Odhadni pozici podle let na prvních a posledních snímcích svazku (půlení intervalu).
+4. **Bez indexu: nejdřív zkus [matriky-index](https://github.com/pe-pan/matriky-index)** (společný index čtenářů,
+   data CC BY 4.0). Má zápisy přečtené lidmi i Claudem (`precteno.tsv`) a u části knih strojový text celé knihy
+   (PERO, nebo model doladěný na ruku písaře, `ocr-*.tsv`), ve kterém jde najít stranu se jménem. Hledání podle obce
+   bez stahování: `https://pe-pan.github.io/matriky-index/data/obce/<obec>.json` (bez diakritiky, mezery jako
+   pomlčky; seznam a staré tvary v `data/obce.json`, stejnojmenné obce mají příponu okresu). Strojový text v souborech
+   obcí není: na ten naklonuj repozitář do `pracovni/` a hledej
+   `python3 -I tools/hledej.py <jméno> --maxd 2 --stary-pravopis --obec <obec> --json`. Co v indexu je, ukazuje
+   `PREHLED.md`. Strojový text čte jen asi 76–90 % znaků a jména komolí, slouží proto **jen k nalezení strany**: zápis
+   vždy přečti sám ze snímku a cizí čtení z `precteno.tsv` ověř stejně jako výsledek pomocníka (zapiš jako `prob`, dokud
+   ho neověříš). Prázdný výsledek nedokazuje, že zápis v knize není.
+   **Kniha v indexu není: listuj chronologicky** – ale nejdřív ověř, že kniha není řazená po vsích (níže). Odhadni pozici podle let na prvních a posledních snímcích svazku (půlení intervalu).
    Staré knihy svázané z **ročních výtahů** (Extractus, Consignatio, 18. stol.) nemusí jít po sobě a ročníky chybí;
    rok bývá jen v nadpisu výtahu. Než napíšeš „zápis tam není“, ověř hlavičky ročníků.
    **Nejisté datum** (číslice z pozdější poznámky): nejdřív projdi všechny možné roky v domovské farnosti, teprve pak
